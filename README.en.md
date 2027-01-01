@@ -1,4 +1,4 @@
-# Madomate
+# Mascotte
 
 [日本語](README.md) | **English**
 
@@ -8,7 +8,7 @@ A 3D desktop mascot that strolls across your screen and sits on your windows. Co
 
 > The app's menus and the characters' built-in lines are in **Japanese only** for now. The [English manual](docs/manual.en.md) lists what each menu item means.
 
-The name comes from *mado* (窓, "window") and *mate*: companions who sit on your windows.
+The name is the Italian word *mascotte*: a lucky charm, someone who brings good fortune. In Japanese it is read マスコッテ (*masukotte*).
 
 ## What it does
 
@@ -38,7 +38,7 @@ It also works as a plain animated mascot, with no AI or voice set up.
 ## Getting started
 
 1. Download the zip for your computer from [Releases](../../releases) and unpack it.
-2. Open `Madomate` inside the folder. **Keep everything in the folder together.**
+2. Open `Mascotte` inside the folder. **Keep everything in the folder together.**
 3. **Right-click** the mascot for the menu. **Double-click** it to start talking.
 
 If you see a warning the first time, read [Opening it for the first time](docs/manual.en.md#opening-it-for-the-first-time).

@@ -1,4 +1,4 @@
-# Madomate(マドメイト)マニュアル
+# Mascotte(マスコッテ)マニュアル
 
 **日本語** | [English](manual.en.md) | [README にもどる](../README.md)
 
@@ -23,15 +23,15 @@
 
 ダウンロードしたままだと、macOSの安全のしくみで、アプリが隣の設定や声のファイルを見つけられません。最初の1回だけ、次のようにします。
 
-1. zipを展開してできた `Madomate` フォルダを、置きたい場所(書類フォルダなど)へ移します。
+1. zipを展開してできた `Mascotte` フォルダを、置きたい場所(書類フォルダなど)へ移します。
 2. 「ターミナル」を開いて、下の文字を貼り付けます。**最後に空白を1つ入れて、まだ Enter は押しません。**
 
    ```bash
    xattr -dr com.apple.quarantine 
    ```
 
-3. `Madomate` フォルダをターミナルの窓へドラッグして、Enter を押します。何も出なければ成功です。
-4. フォルダの中の `Madomate` を開きます。
+3. `Mascotte` フォルダをターミナルの窓へドラッグして、Enter を押します。何も出なければ成功です。
+4. フォルダの中の `Mascotte` を開きます。
 
 これは「インターネットから来たファイル」という印を、このフォルダからだけ外す操作です。ほかのアプリやMacの設定は変わりません。
 
@@ -155,8 +155,8 @@ OpenAIと同じ形で話せるAIなら、`AI` フォルダにJSONを1つ足す�
 
 | | 場所 |
 |---|---|
-| Mac | `~/Library/Application Support/nurubo/Madomate` |
-| Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\Madomate` |
+| Mac | `~/Library/Application Support/nurubo/Mascotte` |
+| Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\Mascotte` |
 
 すっかり消すときは、アプリのフォルダと、上のフォルダを消します。
 

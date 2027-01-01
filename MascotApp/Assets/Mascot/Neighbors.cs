@@ -6,12 +6,12 @@ using UnityEngine;
 namespace Mascot
 {
     /// 同じ画面にいるほかのマスコットと、立つ所をゆずり合う。
-    /// 一時フォルダの madomate_mascots に、1秒ごとに自分の体の範囲を書く
+    /// 一時フォルダの mascotte_mascots に、1秒ごとに自分の体の範囲を書く
     public class Neighbors
     {
         class Spot { public float[] body; public float[] goal; public double placed; public bool busy; }
         static float[] List(Rect r) => new[] { r.x, r.y, r.width, r.height };
-        readonly string folder = Environment.GetEnvironmentVariable("NAKAMA_DIR") ?? Path.Combine(Path.GetTempPath(), "madomate_mascots");
+        readonly string folder = Environment.GetEnvironmentVariable("NAKAMA_DIR") ?? Path.Combine(Path.GetTempPath(), "mascotte_mascots");
         readonly string me = System.Diagnostics.Process.GetCurrentProcess().Id.ToString();
         public Rect? goal;
         public double placed;

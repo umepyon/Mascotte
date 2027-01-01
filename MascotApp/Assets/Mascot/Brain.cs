@@ -185,7 +185,7 @@ namespace Mascot
         {
             var exe = Exe;
             if (exe == null) throw new BrainException(Lack + "入れ方は、「設定…」→「AIのつなぎ方」から開けるよ。");
-            var work = Path.Combine(Path.GetTempPath(), "madomate_ai_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(work);
+            var work = Path.Combine(Path.GetTempPath(), "mascotte_ai_" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(work);
             var info = LaunchInfo(exe, work);
             var arguments = commandArgs ?? args;
             for (var i = 0; i < arguments.Length; i++)

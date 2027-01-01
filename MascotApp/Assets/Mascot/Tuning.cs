@@ -19,7 +19,7 @@ namespace Mascot
         string root, data, page; VisualElement window, side, pane; Label saved; PanelSettings panel; float savedUntil, lookAt; UnityEngine.TextCore.Text.FontAsset font;
         readonly Dictionary<object, (float at, Action save)> later = new Dictionary<object, (float, Action)>();
         DateTime seen; Action tick; Voice voice; Fetch fetch; readonly System.Collections.Concurrent.ConcurrentQueue<Action> back = new System.Collections.Concurrent.ConcurrentQueue<Action>();
-        static string NoteFile => Path.Combine(Path.GetTempPath(), "madomate_settings"); string me;
+        static string NoteFile => Path.Combine(Path.GetTempPath(), "mascotte_settings"); string me;
 
         public static bool Wanted(out string who)
         {

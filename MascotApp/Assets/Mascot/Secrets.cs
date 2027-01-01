@@ -11,7 +11,7 @@ namespace Mascot
     {
         static readonly Dictionary<string, string> got = new Dictionary<string, string>();
         // 試すときは、本物の鍵に触らないように、別の名前でしまう
-        static readonly string service = Environment.GetEnvironmentVariable("MASCOT_KEYCHAIN") is string s && s != "" ? s : "Madomate";
+        static readonly string service = Environment.GetEnvironmentVariable("MASCOT_KEYCHAIN") is string s && s != "" ? s : "Mascotte";
 
         public static string Get(string name)
         {

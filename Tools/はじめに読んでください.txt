@@ -1,4 +1,4 @@
-﻿Madomate（マドメイト）　はじめに読んでください
+﻿Mascotte（マスコッテ）　はじめに読んでください
 
 くわしい使い方（日本語 / English）は、docs フォルダのマニュアルを見てください。
 English: see docs/manual.en.md
@@ -10,7 +10,7 @@ English: see docs/manual.en.md
     2. ターミナルを開いて、次の文字を貼り付ける（最後に空白を1つ。Enter はまだ押さない）
          xattr -dr com.apple.quarantine 
     3. このフォルダをターミナルの窓へドラッグして、Enter を押す
-    4. Madomate を開く
+    4. Mascotte を開く
   ● Windows … 青い画面が出たら「詳細情報」→「実行」を押してください。
 
   ★ フォルダの中身は動かさず、まとめて置いてください。

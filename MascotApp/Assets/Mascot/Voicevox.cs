@@ -30,8 +30,8 @@ namespace Mascot
         [JsonIgnore] public string Credit => name + "：" + speaker.Split('/')[0];
         static readonly HttpClient web = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
         /// マスコットが起動したもののプロセス番号。起動した子がいなくなっても、ほかの子が止められるように残す
-        string Started => Path.Combine(Path.GetTempPath(), "madomate_" + Key + "_engine");
-        string Used => Path.Combine(Path.GetTempPath(), "madomate_" + Key + "_used");
+        string Started => Path.Combine(Path.GetTempPath(), "mascotte_" + Key + "_engine");
+        string Used => Path.Combine(Path.GetTempPath(), "mascotte_" + Key + "_used");
         void Touch() { try { File.WriteAllText(Used, ""); } catch (IOException) { } }
 
         /// 入口が開いているか。Windowsでは、だれもいない入口は断られるまでに2秒ほどかかるので、先にこれだけで見分ける
