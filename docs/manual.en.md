@@ -19,7 +19,7 @@ The app itself is in Japanese. Menu names appear here as 「日本語」 with th
 
 ## Opening it for the first time
 
-This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from the [Releases page on GitHub](https://github.com/umepyon/Mascotte/releases) (`github.com/umepyon/Mascotte/releases`)**.
+This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from the [Releases page on GitHub](https://github.com/nuruboai/Mascotte/releases) (`github.com/nuruboai/Mascotte/releases`)**.
 
 **Mac**
 
@@ -180,4 +180,4 @@ To remove everything, delete the app folder and the folder above.
 | The microphone does not work | On a Mac, allow it in System Settings → Privacy & Security → Microphone |
 | It will not sit on a window | Pick the character up and let go near the top edge of a window. This works in the middle of the screen too. On its own, it only sits on windows near the left or right edge of the screen. Leave space above the window |
 
-Still stuck? Tell us in [Issues](https://github.com/umepyon/Mascotte/issues). **Please don't post API keys or your conversations.**
+Still stuck? Tell us in [Issues](https://github.com/nuruboai/Mascotte/issues). **Please don't post API keys or your conversations.**

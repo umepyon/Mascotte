@@ -17,7 +17,7 @@
 
 ## 最初に開くとき
 
-このアプリは、AppleやMicrosoftへの有料の開発者登録をしていません。そのため、初めて開くときに警告が出ることがあります。**[GitHubの配布ページ](https://github.com/umepyon/Mascotte/releases)(`github.com/umepyon/Mascotte/releases`)からダウンロードしたものか**を確かめてから進めてください。
+このアプリは、AppleやMicrosoftへの有料の開発者登録をしていません。そのため、初めて開くときに警告が出ることがあります。**[GitHubの配布ページ](https://github.com/nuruboai/Mascotte/releases)(`github.com/nuruboai/Mascotte/releases`)からダウンロードしたものか**を確かめてから進めてください。
 
 **Mac**
 
@@ -171,4 +171,4 @@ OpenAIと同じ形で話せるAIなら、`AI` フォルダにJSONを1つ足す�
 | マイクが使えない | Macは「システム設定」→「プライバシーとセキュリティ」→「マイク」で許可する |
 | 窓に座ってくれない | つまんで、ウィンドウの上のふちの近くで放すと、画面の真ん中でも座ります。自分から座るのは、画面の左右の端の近くにあるウィンドウだけです。上にすき間も必要です |
 
-直らないときは、[Issues](https://github.com/umepyon/Mascotte/issues) で教えてください。**APIキーや会話の中身は書かないでください。**
+直らないときは、[Issues](https://github.com/nuruboai/Mascotte/issues) で教えてください。**APIキーや会話の中身は書かないでください。**

@@ -37,7 +37,7 @@ It also works as a plain animated mascot, with no AI or voice set up.
 
 ## Getting started
 
-1. Download the zip for your computer from [Releases](https://github.com/umepyon/Mascotte/releases) and unpack it.
+1. Download the zip for your computer from [Releases](https://github.com/nuruboai/Mascotte/releases) and unpack it.
 2. Open `Mascotte` inside the folder. **Keep everything in the folder together.**
 3. **Right-click** the mascot for the menu. **Double-click** it to start talking.
 4. **To hear a voice, you need a voice app or voice data.** Right-click → 「設定…」 (Settings) → 「声のつなぎ方」 (Voice connections). The default is VOICEVOX on Windows (install it separately and keep it running) and irodori-cpu on Mac (download about 1.8 GB once from the same screen).
