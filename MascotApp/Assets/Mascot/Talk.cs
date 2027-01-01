@@ -271,7 +271,7 @@ namespace Mascot
             else if (what == "座る") { if (state != State.Sit || Lying) SitDown(Sits[UnityEngine.Random.Range(0, Sits.Length)]); }
             else if (what == "窓に座る")
             {
-                if (state != State.Sit || seat == 0 || Lying) After(() => { if (!VisitWindow(Seat.Edge)) Say("座れそうな窓がないみたい。窓をこっち側の端に寄せて、上を少し空けてみて。", 7); });
+                if (state != State.Sit || seat == 0 || Lying) After(() => { if (!VisitWindow(Seat.Edge)) Say("近くに座れそうな窓がないみたい。つまんで、窓の上のふちまで運んでくれる？", 7); });
             }
             else if (what == "寝る") SitDown(UnityEngine.Random.value < 0.5f ? Seat.Curl : Seat.Flop);
             else if (what == "立つ") { if (state == State.Sit) GetUp("頼まれた"); }
