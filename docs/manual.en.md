@@ -23,19 +23,11 @@ This app is not registered with Apple's or Microsoft's paid developer programs, 
 
 **Mac**
 
-As downloaded, a macOS safety feature stops the app from finding the settings and voice files next to it. Do this once:
+1. Open `Mascotte` from the unpacked zip. If a warning appears, click **Done**. **Do not click "Move to Trash".**
+2. Open **System Settings** → **Privacy & Security**, scroll down, and click **Open Anyway**.
+3. Confirm with Touch ID or your password, then click **Open Anyway** again.
 
-1. Move the unpacked `Mascotte` folder to where you want to keep it, such as Documents.
-2. Open Terminal and paste the text below. **Leave one space at the end, and don't press Enter yet.**
-
-   ```bash
-   xattr -dr com.apple.quarantine 
-   ```
-
-3. Drag the `Mascotte` folder onto the Terminal window, then press Enter. If nothing is printed, it worked.
-4. Open `Mascotte` inside the folder.
-
-This removes the "downloaded from the internet" mark from this folder only. It does not change other apps or your Mac's settings.
+After that it opens normally. The first start may take a little longer while the app gets ready.
 
 **Windows**
 1. If a blue window appears, click **More info**.
@@ -141,7 +133,7 @@ Right-click → 「設定…」. Changes save by themselves.
 
 ## Adding another AI
 
-If a service speaks the same format as OpenAI, add one JSON file to the `AI` folder and it appears in the menu.
+If a service speaks the same format as OpenAI, add one JSON file to the `AI` folder and it appears in the menu. On Mac the folder is `~/Library/Application Support/nurubo/Mascotte/AI` (create it if missing). On Windows it is the `AI` folder next to `Mascotte.exe`.
 
 ```json
 {
@@ -160,7 +152,7 @@ If a service speaks the same format as OpenAI, add one JSON file to the `AI` fol
 
 ## Where data is kept, and how to remove it
 
-Chat history and downloaded voice data are kept outside the app folder, so deleting the app folder does not remove them.
+Chat history and downloaded voice data are kept outside the app folder, so deleting the app folder does not remove them. On Mac, settings and characters are also kept there, in the `home` folder.
 
 | | Location |
 |---|---|

@@ -17,7 +17,7 @@
 5. `MascotApp/Native/` を直したときは、Macで `作る.sh` を動かします。
 6. 配るフォルダは `Tools/まとめる.sh` で作ります。使い方は、ファイルの先頭に書いてあります。
 
-アプリは、自分の場所から上へたどって `settings.json` を探します。
+アプリは、自分の場所から上へたどって `settings.json` を探します。なければ、アプリの中の `Contents/Resources/Mascotte` を、最初の1回だけ `~/Library/Application Support/nurubo/Mascotte/home` へ写して使います。配るMac版はこの形です。
 
 ## English
 
@@ -28,4 +28,4 @@
 5. After changing `MascotApp/Native/`, run `作る.sh` on a Mac.
 6. `Tools/まとめる.sh` assembles the folder to distribute. Usage is at the top of the file.
 
-The app finds its files by looking upwards from its own location for `settings.json`.
+The app looks upwards from its own location for `settings.json`. If there is none, it copies `Contents/Resources/Mascotte` inside the app to `~/Library/Application Support/nurubo/Mascotte/home` once and uses that. The Mac release works this way.

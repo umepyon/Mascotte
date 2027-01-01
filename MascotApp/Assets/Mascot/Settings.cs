@@ -51,14 +51,56 @@ namespace Mascot
         [JsonIgnore] public string Folder;
         [JsonIgnore] public string ModelPath => Path.GetFullPath(Path.Combine(Folder, model));
 
-        /// settings.json のあるフォルダ。アプリの場所から上へ順に探す
+        /// settings.json のあるフォルダ。アプリの場所から上へ順に探す。なければ、アプリの中に入れてあるものを使う
         public static string FindRoot()
         {
             var env = Environment.GetEnvironmentVariable("MASCOT_HOME");
             if (!string.IsNullOrEmpty(env)) return env;
             for (var d = new DirectoryInfo(Application.dataPath); d != null; d = d.Parent)
                 if (File.Exists(Path.Combine(d.FullName, "settings.json"))) return d.FullName;
+            var packed = Path.Combine(Application.dataPath, "Resources", "Mascotte");
+            if (File.Exists(Path.Combine(packed, "settings.json"))) return Unpack(packed, Path.Combine(Application.persistentDataPath, "home"), Application.buildGUID);
             throw new FileNotFoundException("settings.json が見つかりません");
+        }
+
+        /// アプリの中身は書きかえられないので、最初の1回だけ home へ写す。
+        /// アプリが新しくなったときは、つなぎ方(AI、TTS)と声の部品だけを入れ替える。設定とキャラクターには触らない
+        public static string Unpack(string from, string home, string version)
+        {
+            var mark = Path.Combine(home, "version.txt");
+            if (!File.Exists(Path.Combine(home, "settings.json")))
+            {
+                // 途中で止まっても、半分だけのものが残らないように、別の名前で写してから置きかえる
+                var half = home + "." + System.Diagnostics.Process.GetCurrentProcess().Id;
+                CopyAll(from, half); File.WriteAllText(Path.Combine(half, "version.txt"), version);
+                if (Directory.Exists(home)) Directory.Move(home, home + ".old-" + DateTime.Now.ToString("yyyyMMddHHmmss"));
+                Directory.Move(half, home);
+            }
+            else if (!File.Exists(mark) || File.ReadAllText(mark) != version)
+            {
+                foreach (var part in new[] { "AI", "TTS", "Voice" }) CopyAll(Path.Combine(from, part), Path.Combine(home, part));
+                File.WriteAllText(mark, version);
+            }
+            return home;
+        }
+#if UNITY_STANDALONE_OSX
+        [System.Runtime.InteropServices.DllImport("libc")] static extern int access(string path, int mode);
+        [System.Runtime.InteropServices.DllImport("libc")] static extern int chmod(string path, ushort mode);
+#endif
+        static void CopyAll(string from, string to)
+        {
+            Directory.CreateDirectory(to);
+            foreach (var f in Directory.GetFiles(from))
+            {
+                // File.Copy だと「インターネットから来た」という印まで写り、許可ずみのアプリの中の声の部品が macOS に止められる。中身だけを新しいファイルに書く
+                var t = Path.Combine(to, Path.GetFileName(f)); var tmp = t + ".new";
+                using (var r = File.OpenRead(f)) using (var w = File.Create(tmp)) r.CopyTo(w);
+#if UNITY_STANDALONE_OSX
+                if (access(f, 1) == 0) chmod(tmp, 0x1ED);     // 実行できるものは、実行できるまま(755)
+#endif
+                if (File.Exists(t)) File.Delete(t); File.Move(tmp, t);
+            }
+            foreach (var d in Directory.GetDirectories(from)) CopyAll(d, Path.Combine(to, Path.GetFileName(d)));
         }
 
         public static CharacterSettings Load()
