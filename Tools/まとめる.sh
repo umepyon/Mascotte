@@ -22,4 +22,13 @@ import json, sys
 j = json.load(open(sys.argv[1])); j.update(tts='voicevox', light=True); json.dump(j, open(sys.argv[1], 'w'), ensure_ascii=False, indent=2)
 P
 fi
+# プログラムに残る、組み立てたパソコンのフォルダ名を消す。Macは中身が変わるので、署名し直す
+find "$TO" -name Mascot.dll | while read -r f; do python3 - "$f" <<'P'
+import sys
+b = bytearray(open(sys.argv[1], 'rb').read()); i = b.find(b'RSDS'); e = b.find(b'\0', i + 24)
+assert i > 0 and b.count(b'RSDS') == 1 and b[i + 24:e].endswith(b'Mascot.pdb')
+b[i + 24:e] = b'Mascot.pdb'.ljust(e - i - 24, b'\0'); open(sys.argv[1], 'wb').write(b)
+P
+done
+if [ "$OS" = mac ]; then codesign --force --preserve-metadata=identifier,entitlements,flags -s - "$TO/Mascotte.app"; codesign --verify --deep --strict "$TO/Mascotte.app"; fi
 find "$TO" -name .DS_Store -delete; du -sh "$TO"
