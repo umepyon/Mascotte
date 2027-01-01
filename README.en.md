@@ -43,6 +43,8 @@ If you see a warning the first time, read [Opening it for the first time](docs/m
 
 The full guide is in the **[manual](docs/manual.en.md)**.
 
+> **About Muse**: chatting with it has been confirmed to work, but it is not included because it is unclear whether the terms allow it to be distributed.
+
 ## Conversations and privacy
 
 - What you say is sent to the AI company you choose. With Ollama or LM Studio, it stays on your computer.

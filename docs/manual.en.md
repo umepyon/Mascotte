@@ -81,6 +81,10 @@ You need the **command-line (CLI) version**. The ordinary app or website is not 
 
 Your conversations stay on your computer. Install [Ollama](https://ollama.com) (recommended) or [LM Studio](https://lmstudio.ai), add one model, and **start it before you chat**.
 
+### About Muse
+
+The author has confirmed, on their own computer, that the mascot can also chat with Meta's Muse. However, it is not clear whether the terms allow the connection to be distributed, so **it is not included in this app**.
+
 ## Giving it a voice
 
 Right-click → 「設定…」 → 「声のつなぎ方」 (Voice connections). All of these voices speak Japanese.
