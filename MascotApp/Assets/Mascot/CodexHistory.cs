@@ -61,7 +61,7 @@ namespace Mascot
                 }
             }
 
-            if (Call("initialize", new JObject { ["clientInfo"] = new JObject { ["name"] = "nurubo_mascot", ["version"] = "1.0" } }) == null)
+            if (Call("initialize", new JObject { ["clientInfo"] = new JObject { ["name"] = "madomate", ["version"] = "1.0" } }) == null)
                 return "";
             Send(new JObject { ["method"] = "initialized" });
 

@@ -39,7 +39,7 @@ namespace Mascot
 #if UNITY_STANDALONE_OSX
         [System.Runtime.InteropServices.DllImport("libc")] static extern int kill(int pid, int signal);
 #endif
-        static string Note(string who) => Path.Combine(Path.GetTempPath(), "nurubo_crew_" + who);
+        static string Note(string who) => Path.Combine(Path.GetTempPath(), "madomate_crew_" + who);
         /// 「呼んだ」の印。出てくるまでの間に、もう一度呼ばないようにする。90秒たっても来なければ、また呼べる
         static string Called(string who) => Note(who) + ".call";
         public static bool Coming(string who) { try { return File.Exists(Called(who)) && (DateTime.UtcNow - File.GetLastWriteTimeUtc(Called(who))).TotalSeconds < 90 && !Here(who); } catch (IOException) { return false; } }

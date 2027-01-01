@@ -1,4 +1,4 @@
-# NuruboMascot Manual
+# Madomate Manual
 
 [日本語](manual.ja.md) | **English** | [Back to README](../README.en.md)
 
@@ -25,15 +25,15 @@ This app is not registered with Apple's or Microsoft's paid developer programs, 
 
 As downloaded, a macOS safety feature stops the app from finding the settings and voice files next to it. Do this once:
 
-1. Move the unpacked `NuruboMascot` folder to where you want to keep it, such as Documents.
+1. Move the unpacked `Madomate` folder to where you want to keep it, such as Documents.
 2. Open Terminal and paste the text below. **Leave one space at the end, and don't press Enter yet.**
 
    ```bash
    xattr -dr com.apple.quarantine 
    ```
 
-3. Drag the `NuruboMascot` folder onto the Terminal window, then press Enter. If nothing is printed, it worked.
-4. Open `NuruboMascot` inside the folder.
+3. Drag the `Madomate` folder onto the Terminal window, then press Enter. If nothing is printed, it worked.
+4. Open `Madomate` inside the folder.
 
 This removes the "downloaded from the internet" mark from this folder only. It does not change other apps or your Mac's settings.
 
@@ -164,8 +164,8 @@ Chat history and downloaded voice data are kept outside the app folder, so delet
 
 | | Location |
 |---|---|
-| Mac | `~/Library/Application Support/nurubo/NuruboMascot` |
-| Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\NuruboMascot` |
+| Mac | `~/Library/Application Support/nurubo/Madomate` |
+| Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\Madomate` |
 
 To remove everything, delete the app folder and the folder above.
 

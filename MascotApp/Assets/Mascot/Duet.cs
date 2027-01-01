@@ -9,12 +9,12 @@ using Random = UnityEngine.Random;
 namespace Mascot
 {
     /// 2人遊び。並んで立っているときだけ、1人がさそい、もう1人が受けると始まる。
-    /// 一時フォルダの nurubo_duet で合図しあい、決めた時刻に同じ筋書きを始める
+    /// 一時フォルダの madomate_duet で合図しあい、決めた時刻に同じ筋書きを始める
     public partial class Actor
     {
         class Status { public int pid; public double at; public float x, y, size; public bool free; public string duet; }
         class Invite { public string id, from, to; public int play, seed; public double start; public float fromX, toX, y; }
-        static readonly string duetFolder = Environment.GetEnvironmentVariable("NAKAMA_DIR") is string d ? d + "_duet" : Path.Combine(Path.GetTempPath(), "nurubo_duet");
+        static readonly string duetFolder = Environment.GetEnvironmentVariable("NAKAMA_DIR") is string d ? d + "_duet" : Path.Combine(Path.GetTempPath(), "madomate_duet");
         static double Clock => (DateTime.UtcNow - DateTime.UnixEpoch).TotalSeconds;
         static string StatusFile(string who) => Path.Combine(duetFolder, who + ".json");
         static string InviteFile(string who) => Path.Combine(duetFolder, who + ".invite");

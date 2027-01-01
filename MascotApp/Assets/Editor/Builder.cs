@@ -12,7 +12,7 @@ public static class Builder
     {
         Ready();
         UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.ARM64;
-        Make(BuildTarget.StandaloneOSX, "../Build/NuruboMascot.app");
+        Make(BuildTarget.StandaloneOSX, "../Build/Madomate.app");
     }
     /// 組み立てるには、Unity の Windows Build Support (Mono) がいる
     public static void Windows()
@@ -22,7 +22,7 @@ public static class Builder
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64, false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] { UnityEngine.Rendering.GraphicsDeviceType.Direct3D11 });
         PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
-        Make(BuildTarget.StandaloneWindows64, "../Build/Windows/NuruboMascot.exe");
+        Make(BuildTarget.StandaloneWindows64, "../Build/Windows/Madomate.exe");
     }
     static void Make(BuildTarget target, string to)
     {
@@ -35,8 +35,8 @@ public static class Builder
     static void Ready()
     {
         PlayerSettings.companyName = "nurubo";
-        PlayerSettings.productName = "NuruboMascot";
-        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.nurubo.mascot");
+        PlayerSettings.productName = "Madomate";
+        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.nurubo.madomate");
         // マイクを使う理由。macOSが許可を聞くときに出る
         var p = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
         p.FindProperty("microphoneUsageDescription").stringValue = "声で話しかけるときに、マイクを使います。音は保存も送信もしません";

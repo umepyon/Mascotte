@@ -99,14 +99,14 @@ namespace Mascot
         {
             font = CreateFontW(-D(20), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, "Yu Gothic UI"); bold = CreateFontW(-D(17), 0, 0, 0, 600, 0, 0, 0, 1, 0, 0, 5, 0, "Yu Gothic UI"); paper = CreateSolidBrush(Paper);
             int w = D(Talk.AskSize.x), h = D(Talk.AskSize.y), top = 0x8 | 0x80, popup = unchecked((int)0x80000000);
-            var inst = Class("NuruboMascotAsk", onAsk, 32512);
-            ask = CreateWindowExW(top, "NuruboMascotAsk", "", popup | 0x02000000, 0, 0, w, h, IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
+            var inst = Class("MadomateAsk", onAsk, 32512);
+            ask = CreateWindowExW(top, "MadomateAsk", "", popup | 0x02000000, 0, 0, w, h, IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
             Round(ask, w, h, 16);
             field = CreateWindowExW(0, "EDIT", "", 0x40000000 | 0x10000000 | 0x4 | 0x40, D(18), (h - D(30)) / 2, w - D(18) - D(Side), D(30), ask, IntPtr.Zero, inst, IntPtr.Zero);
             SendMessageW(field, 0x30, font, new IntPtr(1)); askTall = Talk.AskSize.y; oldField = SetWindowLongPtr(field, -4, Marshal.GetFunctionPointerForDelegate(onField));
-            Class("NuruboMascotSay", onSay, 32512);
+            Class("MadomateSay", onSay, 32512);
             // クリックは下の窓へ通し、キーボードも取らない
-            say = CreateWindowExW(top | 0x08000000 | 0x80000 | 0x20, "NuruboMascotSay", "", popup, 0, 0, 100, 50, IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
+            say = CreateWindowExW(top | 0x08000000 | 0x80000 | 0x20, "MadomateSay", "", popup, 0, 0, 100, 50, IntPtr.Zero, IntPtr.Zero, inst, IntPtr.Zero);
             SetLayeredWindowAttributes(say, 0, 255, 2);
         }
         static void Round(IntPtr w, int cx, int cy, int r) => SetWindowRgn(w, CreateRoundRectRgn(0, 0, cx + 1, cy + 1, D(r * 2), D(r * 2)), true);
