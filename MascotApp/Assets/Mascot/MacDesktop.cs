@@ -106,8 +106,9 @@ namespace Mascot
         }
 
         public Vector2 Cursor => UniWindowController.GetCursorPosition();
-        public bool LeftButton => (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Left) != 0;
-        public bool RightButton => (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Right) != 0;
+        // 前に見てから今までの間に押して離した、ごく短いクリックも拾う
+        public bool LeftButton => Input.GetMouseButtonDown(0) || (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Left) != 0;
+        public bool RightButton => Input.GetMouseButtonDown(1) || (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Right) != 0;
         readonly IntPtr nsApp = Send(objc_getClass("NSApplication"), sel_registerName("sharedApplication")), currentEvent = sel_registerName("currentEvent"),
             type = sel_registerName("type"), momentum = sel_registerName("momentumPhase");
         public float Scroll

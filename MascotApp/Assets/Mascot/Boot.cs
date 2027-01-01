@@ -97,8 +97,9 @@ namespace Mascot
             awake.Beat(mascot.feet);
             if (desk is MacDesktop && awake.Stuck(UniWindowController.current)) { ready = false; mascot.StartOver(); return; }
 #endif
+            // 体の上にマウスがある間とメニューが出ている間は、短いクリックを見落とさないよう、細かく見る
             // 立っているときと座っているときは動きが小さいので、描く回数を減らして休ませる
-            Application.targetFrameRate = desk is TourDesktop { Dry: true } ? 1000 : mascot.settings.light ? (mascot.Calm ? 20 : 30) : mascot.Calm ? 30 : 60;     // 20より減らすと、上の 0.05 のせいで動きが遅くなる
+            Application.targetFrameRate = desk is TourDesktop { Dry: true } ? 1000 : !(desk is TourDesktop) && mascot.Pointed ? 60 : mascot.settings.light ? (mascot.Calm ? 20 : 30) : mascot.Calm ? 30 : 60;     // 20より減らすと、上の 0.05 のせいで動きが遅くなる
         }
     }
 }

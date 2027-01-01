@@ -63,6 +63,8 @@ namespace Mascot
         public Seat sitting { get; private set; }
         public enum State { Stand, Walk, Jump, Sit, Act, Held, Settle, Land }
         public State state { get; private set; }
+        /// マウスで触られそうなとき
+        public bool Pointed => menu || desk.OverBody;
         public bool Calm => (state == State.Stand || state == State.Sit) && !menu && !Resizing && gesture == null && now > blendAt + blendFor;
         public CharacterSettings settings;
         public IDesktop desk;
@@ -624,6 +626,7 @@ namespace Mascot
             wasLeft = l; wasRight = r;
         }
 
+        public bool MenuOpen => menu;
         bool menu; Vector2 menuAt;
         static readonly string[] basic = { "話しかける", "歩く  ›", "窓に座る", "座る  ›", "寝転がる  ›", "しぐさ  ›", "遊ぶ  ›", "大きさ  ›", "AI  ›", "声  ›", "設定…" };
         static string[] top = basic;

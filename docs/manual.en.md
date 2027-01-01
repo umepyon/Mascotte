@@ -178,6 +178,6 @@ To remove everything, delete the app folder and the folder above.
 | 「利用枠を使い切ったみたい」 (allowance used up) | Wait a while, or choose another AI |
 | Text appears but there is no voice | Check that the voice app is running, or that the voice data is downloaded |
 | The microphone does not work | On a Mac, allow it in System Settings → Privacy & Security → Microphone |
-| It will not sit on a window | Make the window smaller so there is space above it |
+| It will not sit on a window | To stay out of your way, it only sits near the left and right edges of the screen. Move the window to the side the mascot is on, and leave space above it |
 
 Still stuck? Tell us in [Issues](https://github.com/umepyon/Mascotte/issues). **Please don't post API keys or your conversations.**

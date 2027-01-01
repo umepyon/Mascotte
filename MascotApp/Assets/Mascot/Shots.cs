@@ -34,6 +34,18 @@ namespace Mascot
             Destroy(t);
             Debug.Log($"[shots] {name} {m.state} 足元{m.feet}");
         }
+        /// 1コマだけの右クリックでメニューが出るか。「窓に座る」を頼むと、窓があれば座り、なければ立ったままか
+        IEnumerator Asked()
+        {
+            d.cursor = m.feet + Vector2.up * 150; d.right = true; yield return Run(Step); d.right = false; yield return Run(Step); Debug.Log($"[ask] 1コマの右クリック メニュー{m.MenuOpen}");
+            d.right = true; d.cursor = new Vector2(100, 800); yield return Run(Step); d.right = false; yield return Run(0.1f);
+            d.cursor = m.feet + new Vector2(-400, 0); d.left = true; yield return Run(Step); d.left = false; yield return Run(0.1f); Debug.Log($"[ask] 外を押したあと メニュー{m.MenuOpen} {m.state}");
+            d.ledges.Add(new Ledge { id = 7, frame = new Rect(0, 200, 1440, 300) }); m.TryAsk("窓に座る"); yield return Until(() => m.state == Actor.State.Sit); yield return Run(1.5f);
+            Debug.Log($"[ask] 窓あり {m.state} 足元{m.feet} 座り方{m.sitting}"); yield return Shot("95_ask_window");
+            m.TryAsk("窓に座る"); yield return Run(1); Debug.Log($"[ask] もう座っている {m.state}");
+            m.TryAsk("立つ"); yield return Until(() => m.state == Actor.State.Stand); m.SitDown(Actor.Seat.Flat); d.ledges.Clear(); yield return Run(3); Debug.Log($"[ask] 床 {m.state} {m.feet}");
+            d.ledges.Add(new Ledge { id = 8, frame = new Rect(0, 200, 1440, 300) }); m.TryAsk("窓に座る"); yield return Until(() => m.feet.y > 300, 40); yield return Run(3); Debug.Log($"[ask] 床から窓へ {m.state} {m.feet}"); yield return Shot("95_ask_from_floor");
+        }
         IEnumerator Until(System.Func<bool> ok, float limit = 25) { for (var t = 0f; t < limit && !ok(); t += Step) yield return Run(Step); }
         /// 2人遊びの片方。MASCOT_DUET=遊び,種,L(左)かR(右) 。左の子がさそった方になる
         IEnumerator Duet()
@@ -272,6 +284,7 @@ namespace Mascot
             if (System.Environment.GetEnvironmentVariable("MASCOT_SHOTS_ONLY") == "stretch") { yield return Stretches(); Application.Quit(); yield break; }
             if (System.Environment.GetEnvironmentVariable("MASCOT_SHOTS_ONLY") is string sg && sg.StartsWith("sign")) { yield return Signs(sg == "sign2"); Application.Quit(); yield break; }
             if (System.Environment.GetEnvironmentVariable("MASCOT_SHOTS_ONLY") is string part && part.StartsWith("act")) { yield return part == "act1" ? Acts1() : Acts2(); Application.Quit(); yield break; }
+            if (System.Environment.GetEnvironmentVariable("MASCOT_SHOTS_ONLY") == "ask") { yield return Asked(); Application.Quit(); yield break; }
             yield return Run(4f); yield return Shot("02_stand_b");
             m.Stroll();
             yield return Run(0.6f);

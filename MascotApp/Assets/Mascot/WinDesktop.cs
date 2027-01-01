@@ -92,9 +92,13 @@ namespace Mascot
         public bool Find(uint id, out Rect f) { var ok = Read(new IntPtr((int)id), out var l); f = l.frame; return ok; }
 
         public Vector2 Cursor => UniWindowController.GetCursorPosition() / Win.Scale;
-        public bool LeftButton => (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Left) != 0;
-        public bool RightButton => (UniWindowController.GetMouseButtons() & UniWindowController.MouseButton.Right) != 0;
-        public float Scroll => Input.mouseScrollDelta.y * 10;
+        [DllImport("user32")] static extern short GetAsyncKeyState(int key);
+        [DllImport("user32")] static extern int GetSystemMetrics(int i);
+        /// 押されているか、前に見てから今までの間に押されたか。ごく短いクリックも拾う。左右を入れ替える設定(23)にも合わせる
+        static bool Pressed(int button) => GetAsyncKeyState(GetSystemMetrics(23) != 0 ? 3 - button : button) != 0 || Input.GetMouseButtonDown(button - 1);
+        public bool LeftButton => Pressed(1);
+        public bool RightButton => Pressed(2);
+        public float Scroll => Input.mouseScrollDelta.y * 28;      // ホイール1目盛りで約5%
         public bool OverBody => !win.isClickThrough && new Rect(win.windowPosition, win.windowSize).Contains(UniWindowController.GetCursorPosition());
 
         Rect last;

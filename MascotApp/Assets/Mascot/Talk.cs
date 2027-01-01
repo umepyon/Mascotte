@@ -25,7 +25,7 @@ namespace Mascot
         /// 今の子だけのしぐさ(character.json の motions の signs)
         public static string[] Extras = { };
         /// 頼まれたときの動き
-        public static string[] Asks = { "座る", "寝る", "立つ", "散歩", "スキップ" };
+        public static string[] Asks = { "座る", "窓に座る", "寝る", "立つ", "散歩", "スキップ" };
 
         /// 書きかけの返事のうち、もう話してよい、最後の文の終わりまでの長さ。
         /// 「！？」や「。」」の途中で切らないように、次の字が来るまでは待つ
@@ -256,6 +256,8 @@ namespace Mascot
         }
         void Say(string text, float seconds) { saying = text; sayBox = talk.Say(text); sayUntil = now + seconds; if (text == "…") mouthUntil = 0; }
 
+        /// 撮影で試すとき用。AIの返事に合図が付いていたのと同じことをする
+        public void TryAsk(string what) { doing = what; doAt = now; }
         void DoAsked()
         {
             var what = doing; doing = null; var n = Array.IndexOf(DuetScript.Names, what);
@@ -267,6 +269,10 @@ namespace Mascot
             }
             else if (what == "座る" && settings.calm) { if (state != State.Sit || Lying) After(() => { if (!VisitWindow(Seat.Edge)) SitDown(Sits[0]); }); }
             else if (what == "座る") { if (state != State.Sit || Lying) SitDown(Sits[UnityEngine.Random.Range(0, Sits.Length)]); }
+            else if (what == "窓に座る")
+            {
+                if (state != State.Sit || seat == 0 || Lying) After(() => { if (!VisitWindow(Seat.Edge)) Say("座れそうな窓がないみたい。窓をこっち側の端に寄せて、上を少し空けてみて。", 7); });
+            }
             else if (what == "寝る") SitDown(UnityEngine.Random.value < 0.5f ? Seat.Curl : Seat.Flop);
             else if (what == "立つ") { if (state == State.Sit) GetUp("頼まれた"); }
             else { talk.Close(); After(() => { if (what == "スキップ") Play(Act.Skip); else if (what == SnackAsk) Play(Act.SnackSkip); else Stroll(); }); }
