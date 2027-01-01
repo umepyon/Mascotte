@@ -1,0 +1,25 @@
+{
+  "name": "ローカル（LM Studio）",
+  "order": 6,
+  "hint": "LM Studioを使っている人は、こちらでもつながるよ。ローカルのおすすめは、Ollamaだよ",
+  "kind": "openai",
+  "url": "http://127.0.0.1:1234/v1",
+  "model": "",
+  "token": "LM_API_TOKEN",
+  "seconds": 120,
+  "most": 4000,
+  "early": true,
+  "extra": {
+    "reasoning_effort": "none"
+  },
+  "problems": [
+    {
+      "words": [
+        "insufficient system resources",
+        "failed to load model",
+        "no models loaded"
+      ],
+      "say": "LM Studioで、モデルが読み込まれていないみたい。LM Studioを開いて、モデルを読み込んでから話しかけてね。"
+    }
+  ]
+}

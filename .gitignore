@@ -1,0 +1,14 @@
+.DS_Store
+/Build/
+/Voice/
+/しまった子/
+/Characters/**/*.vrm
+/Characters/**/*.gguf
+/MascotApp/Library
+/MascotApp/Temp/
+/MascotApp/Logs/
+/MascotApp/UserSettings/
+/MascotApp/obj/
+*.csproj
+*.sln
+*.slnx

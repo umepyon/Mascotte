@@ -1,0 +1,29 @@
+{
+  "name": "irodori-cpu",
+  "kind": "worker",
+  "find": [
+    "{root}/Voice/irodori-cpu/irodori-cpu.exe"
+  ],
+  "model": "{data}/models/Irodori-TTS-1.3B-PDD-4step-v5-Q8_0.gguf",
+  "get": {
+    "url": "https://huggingface.co/sakasegawa/Irodori-TTS-v5-Small-PDD-4step-GGUF/resolve/555e378bc9b97d75ea17888bfc2c03dcd256d479/Irodori-TTS-1.3B-PDD-4step-v5-Q8_0.gguf",
+    "size": 1759757216,
+    "sha256": "33b87bec3b9bcc7d777b7ecdaebd2b987584883098e119949f9aaf40cb3ad25d"
+  },
+  "args": [
+    "worker",
+    "{model}",
+    "--add-voice",
+    "me={voice}",
+    "--codec-decoder",
+    "w384-48k"
+  ],
+  "startSeconds": 180,
+  "moods": {
+    "笑顔": "明るく、うれしそうに話す。",
+    "悲しい": "少し沈んだ、さみしそうな声で話す。",
+    "怒る": "怒って、強い口調で話す。",
+    "驚く": "驚いた声で話す。"
+  },
+  "missing": "irodori-cpuの部品が見つからないよ。"
+}

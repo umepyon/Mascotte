@@ -1,0 +1,80 @@
+{
+  "name": "アプリと同じクロード",
+  "order": 1,
+  "kind": "command",
+  "install": "https://code.claude.com/docs/ja/setup",
+  "find": [
+    "~/.local/bin/claude",
+    "/opt/homebrew/bin/claude",
+    "/usr/local/bin/claude",
+    "~/.npm-global/bin/claude",
+    "~/.local/bin/claude.exe",
+    "~/AppData/Roaming/npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe",
+    "~/AppData/Local/Microsoft/WinGet/Links/claude.exe"
+  ],
+  "model": "sonnet",
+  "args": [
+    "-p",
+    "--safe-mode",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--disable-slash-commands",
+    "--effort",
+    "low",
+    "--input-format",
+    "stream-json",
+    "--output-format",
+    "stream-json",
+    "--include-partial-messages",
+    "--verbose",
+    "--system-prompt",
+    "{system}",
+    "--model",
+    "{model}"
+  ],
+  "stdin": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":{talk:json}}}\n",
+  "reply": "lines",
+  "error": "is_error",
+  "forget": [
+    "CLAUDECODE"
+  ],
+  "seconds": 90,
+  "problems": [
+    {
+      "words": [
+        "limit",
+        "quota",
+        "exhausted"
+      ],
+      "say": "クロードの利用枠を使い切ったみたい。少し待ってから話しかけてね。"
+    },
+    {
+      "words": [
+        "login",
+        "log in",
+        "sign in",
+        "401",
+        "unauthorized",
+        "authenticat"
+      ],
+      "say": "クロードのログインが切れているみたい。ターミナルで claude をしてね。"
+    }
+  ],
+  "delta": "event.delta.text",
+  "final": "result",
+  "where": {
+    "type": "result"
+  },
+  "early": true,
+  "same": {
+    "app": "Claudeのアプリ",
+    "read": [
+      "~/.claude/CLAUDE.md"
+    ],
+    "logs": "~/.claude/projects/*/*.jsonl",
+    "memory": "memory/MEMORY.md",
+    "inbox": "claude"
+  }
+}

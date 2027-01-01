@@ -1,0 +1,89 @@
+{
+  "name": "いつものChatGPT",
+  "order": 2,
+  "kind": "command",
+  "install": "https://learn.chatgpt.com/docs/codex/cli",
+  "find": [
+    "~/.local/bin/codex",
+    "/opt/homebrew/bin/codex",
+    "/usr/local/bin/codex",
+    "~/.npm-global/bin/codex",
+    "~/.local/bin/codex.exe",
+    "~/AppData/Local/Programs/OpenAI/Codex/bin/codex.exe"
+  ],
+  "model": "gpt-6-luna",
+  "args": [
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--ignore-user-config",
+    "--sandbox",
+    "read-only",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "forced_login_method=\"chatgpt\"",
+    "--json",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "hooks",
+    "--disable",
+    "memories",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "shell_snapshot",
+    "--model",
+    "{model}",
+    "-"
+  ],
+  "stdin": "{system}\n\n{talk}",
+  "reply": "lines",
+  "forget": [
+    "OPENAI_API_KEY",
+    "CODEX_API_KEY"
+  ],
+  "seconds": 90,
+  "problems": [
+    {
+      "words": [
+        "limit",
+        "quota",
+        "exhausted"
+      ],
+      "say": "ChatGPTの利用枠を使い切ったみたい。少し待ってから話しかけてね。"
+    },
+    {
+      "words": [
+        "login",
+        "log in",
+        "sign in",
+        "401",
+        "unauthorized",
+        "authenticat"
+      ],
+      "say": "ChatGPTのログインが切れているみたい。ターミナルで codex login をしてね。"
+    }
+  ],
+  "final": "item.text",
+  "where": {
+    "item.type": "agent_message"
+  },
+  "hint": "このパソコンのCodexの覚え書きと最近の会話を、返事を頼むときにOpenAIへ送るよ。",
+  "same": {
+    "app": "このパソコンのCodex",
+    "read": [
+      "~/.codex/AGENTS.md",
+      "~/Documents/NuruboMascot/共有メモ.md"
+    ],
+    "notes": "~/.codex/memories/memory_summary.md",
+    "history": "codex"
+  }
+}

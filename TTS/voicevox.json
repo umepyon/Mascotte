@@ -1,0 +1,20 @@
+{
+  "name": "VOICEVOX",
+  "kind": "voicevox",
+  "url": "http://127.0.0.1:50021",
+  "find": [
+    "/Applications/VOICEVOX.app/Contents/Resources/vv-engine/run",
+    "{home}/Applications/VOICEVOX.app/Contents/Resources/vv-engine/run",
+    "{root}/../VOICEVOX/VOICEVOX.app/Contents/Resources/vv-engine/run",
+    "{home}/AppData/Local/Programs/VOICEVOX/vv-engine/run.exe"
+  ],
+  "args": ["--host", "127.0.0.1", "--port", "50021"],
+  "speaker": "四国めたん",
+  "missing": "VOICEVOXが見つからないよ。公式サイトから入れると使えるよ。",
+  "styles": {
+    "笑顔": ["喜び", "たのしい", "うきうき", "わーい", "明るい", "楽々", "元気", "甘々", "あまあま"],
+    "悲しい": ["かなしい", "かなしみ", "悲しみ", "哀しみ", "なみだめ", "泣き"],
+    "怒る": ["怒り", "おこ", "ツンツン", "不機嫌", "ツンギレ"],
+    "驚く": ["おどろき", "びえーん"]
+  }
+}

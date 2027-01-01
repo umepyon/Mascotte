@@ -1,0 +1,6 @@
+{
+    "name": "Mascot",
+    "rootNamespace": "Mascot",
+    "references": ["VRM10", "UniGLTF", "UniGLTF.Utils", "Kirurobo.UniWindowController"],
+    "autoReferenced": true
+}

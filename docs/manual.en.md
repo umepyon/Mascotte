@@ -1,0 +1,168 @@
+# NuruboMascot Manual
+
+[日本語](manual.ja.md) | **English** | [Back to README](../README.en.md)
+
+The app itself is in Japanese. Menu names appear here as 「日本語」 with their meaning.
+
+- [Opening it for the first time](#opening-it-for-the-first-time)
+- [Mouse controls](#mouse-controls)
+- [Menu](#menu)
+- [Connecting an AI](#connecting-an-ai)
+- [Giving it a voice](#giving-it-a-voice)
+- [Talking by microphone](#talking-by-microphone)
+- [What suits your computer](#what-suits-your-computer)
+- [Settings window](#settings-window)
+- [Adding your own character](#adding-your-own-character)
+- [Adding another AI](#adding-another-ai)
+- [Where data is kept, and how to remove it](#where-data-is-kept-and-how-to-remove-it)
+- [Troubleshooting](#troubleshooting)
+
+## Opening it for the first time
+
+This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from this project's Releases page**.
+
+**Mac**
+1. Try to open `NuruboMascot` once, then close the warning.
+2. Open System Settings → Privacy & Security.
+3. Scroll down and click **Open Anyway**.
+
+**Windows**
+1. If a blue window appears, click **More info**.
+2. Click **Run anyway**.
+
+## Mouse controls
+
+| Do this | What happens |
+|---|---|
+| Right-click | Opens the menu |
+| Double-click | Opens the chat box |
+| Drag | Picks the character up |
+| Scroll over the body | Changes its size (remembered next time) |
+
+## Menu
+
+| Item | Meaning |
+|---|---|
+| 「話しかける」 | Talk. Type and press Enter |
+| 「歩く」 | Walk, skip or stroll |
+| 「窓に座る」 | Sit on a window |
+| 「座る」 | Sit on the floor |
+| 「寝転がる」 | Lie down |
+| 「しぐさ」 | Gestures: yawn, wave, heart and more |
+| 「遊ぶ」 | Play: peek out, hang from a window and more |
+| 「大きさ」 | Size |
+| 「声」 | Choose a speaker, or mute |
+| 「みんな」 | Call the other characters, or choose who appears at start |
+| 「〇〇と遊ぶ」 | Play with another character standing next to this one |
+| 「設定…」 | Settings |
+| 「終わる」 | Quit (this character only) |
+
+![Some poses](images/poses.png)
+
+## Connecting an AI
+
+To chat, set up any one of these. Without one, the mascot still moves around.
+
+### Claude, ChatGPT or Gemini
+
+You need the **command-line (CLI) version**. The ordinary app or website is not enough. Install it from the official page and **sign in once with your own account**.
+
+| AI | Official install page | Sign in |
+|---|---|---|
+| Claude (Claude Code) | <https://code.claude.com/docs/en/setup> | run `claude` in a terminal |
+| ChatGPT (Codex CLI) | <https://learn.chatgpt.com/docs/codex/cli> | run `codex` in a terminal |
+| Gemini (Antigravity CLI) | <https://antigravity.google/docs/install/?tab=cli> | run `agy` in a terminal |
+
+- Check each official page for supported plans and prices. Chats use your own plan's allowance.
+- To check the setup, right-click → 「設定…」 (Settings) → 「AIのつなぎ方」 (AI connections). 「CLI版が入っているよ」 means the CLI was found.
+- There are two Claude options. 「クロード」 is for ordinary chat. 「アプリと同じクロード」 and 「いつものChatGPT」 also read and send the notes and recent conversations kept on your computer.
+
+### An AI that runs only on your computer
+
+Your conversations stay on your computer. Install [Ollama](https://ollama.com) (recommended) or [LM Studio](https://lmstudio.ai), add one model, and **start it before you chat**.
+
+## Giving it a voice
+
+Right-click → 「設定…」 → 「声のつなぎ方」 (Voice connections). All of these voices speak Japanese.
+
+| Voice engine | What you need |
+|---|---|
+| irodori-cpu | Download the voice data once from the same screen (about 1.8 GB) |
+| VOICEVOX | Install the app from the [official site](https://voicevox.hiroshiba.jp/) |
+| AivisSpeech | Install the app from the [official site](https://aivis-project.com/) |
+
+If you use VOICEVOX or AivisSpeech voices in videos and the like, check the **terms for each speaker**.
+
+## Talking by microphone
+
+Press 「話す」 (Speak) in the chat box and talk. It sends when you stop. Japanese is expected.
+
+- **Mac** (macOS 26 or later): speech is recognised on your Mac only
+- **Windows** (Windows 11): it uses Windows voice typing, so **your voice is sent to Microsoft**
+
+## What suits your computer
+
+| Computer | AI | Voice |
+|---|---|---|
+| Ordinary laptop | An online AI such as Claude | irodori-cpu or VOICEVOX |
+| With a graphics card, or a Mac with plenty of memory | Ollama works too | Any |
+
+Without a graphics card, or with around 16 GB of memory, an AI running on your own computer can be very slow. If movement is choppy, turn on 「軽い動きにする」 (Lighter motion) in the settings.
+
+## Settings window
+
+Right-click → 「設定…」. Changes save by themselves.
+
+- **Each character's page**: name, size, 3D model, personality, set lines, AI, voice, ways of sitting
+- **General page**: what to call you, the default AI, who appears at start, AI and voice connections
+
+## Adding your own character
+
+1. In the settings, press 「＋ 新しい子」 (New character).
+2. Choose a VRM file (.vrm).
+3. Write a name and a personality.
+
+**Always check the terms of the model you use.** 「この子をしまう」 (Put away) moves a character to the 「しまった子」 folder. It is not deleted.
+
+## Adding another AI
+
+If a service speaks the same format as OpenAI, add one JSON file to the `AI` folder and it appears in the menu.
+
+```json
+{
+  "name": "Name shown in the menu",
+  "order": 10,
+  "kind": "openai",
+  "url": "https://api.example.com/v1",
+  "model": "model-name",
+  "seconds": 120,
+  "keyEnv": "EXAMPLE_API_KEY",
+  "keyPage": "https://example.com/api-keys"
+}
+```
+
+**Never write an API key in the JSON.** Reopen the app and paste the key in 「設定…」 → 「AIのつなぎ方」. Check the service's prices and terms yourself.
+
+## Where data is kept, and how to remove it
+
+Chat history and downloaded voice data are kept outside the app folder, so deleting the app folder does not remove them.
+
+| | Location |
+|---|---|
+| Mac | `~/Library/Application Support/nurubo/NuruboMascot` |
+| Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\NuruboMascot` |
+
+To remove everything, delete the app folder and the folder above.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| 「CLI版が必要だよ」 (the CLI is needed) | Install the CLI and sign in. See [Connecting an AI](#connecting-an-ai) |
+| 「ログインが切れているみたい」 (signed out) | Sign in again in a terminal |
+| 「利用枠を使い切ったみたい」 (allowance used up) | Wait a while, or choose another AI |
+| Text appears but there is no voice | Check that the voice app is running, or that the voice data is downloaded |
+| The microphone does not work | On a Mac, allow it in System Settings → Privacy & Security → Microphone |
+| It will not sit on a window | Make the window smaller so there is space above it |
+
+Still stuck? Tell us in [Issues](../../../issues). **Please don't post API keys or your conversations.**

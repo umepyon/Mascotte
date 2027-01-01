@@ -1,0 +1,13 @@
+{
+  "name": "ローカル（Ollama）",
+  "order": 5,
+  "hint": "ローカルで動かすなら、これがおすすめだよ",
+  "kind": "openai",
+  "url": "http://127.0.0.1:11434/v1",
+  "model": "qwen3.5:9b",
+  "seconds": 120,
+  "early": true,
+  "extra": {
+    "reasoning_effort": "none"
+  }
+}

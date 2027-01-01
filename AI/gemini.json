@@ -1,0 +1,52 @@
+{
+  "name": "ジェミニ",
+  "order": 3,
+  "kind": "command",
+  "install": "https://antigravity.google/docs/install/?tab=cli",
+  "find": [
+    "~/.local/bin/agy",
+    "/opt/homebrew/bin/agy",
+    "/usr/local/bin/agy",
+    "~/.npm-global/bin/agy",
+    "~/.local/bin/agy.exe",
+    "~/AppData/Local/agy/bin/agy.exe"
+  ],
+  "model": "gemini-helium-low",
+  "args": [
+    "--mode",
+    "plan",
+    "--sandbox",
+    "--output-format",
+    "json",
+    "--print-timeout",
+    "80s",
+    "--model",
+    "{model}",
+    "-p",
+    "{system}\n\n{talk}"
+  ],
+  "stdin": "",
+  "reply": "json:response",
+  "seconds": 90,
+  "problems": [
+    {
+      "words": [
+        "limit",
+        "quota",
+        "exhausted"
+      ],
+      "say": "ジェミニの利用枠を使い切ったみたい。少し待ってから話しかけてね。"
+    },
+    {
+      "words": [
+        "login",
+        "log in",
+        "sign in",
+        "401",
+        "unauthorized",
+        "authenticat"
+      ],
+      "say": "ジェミニのログインが切れているみたい。ターミナルで agy login をしてね。"
+    }
+  ]
+}

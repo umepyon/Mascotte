@@ -1,0 +1,21 @@
+{
+  "name": "AivisSpeech",
+  "kind": "voicevox",
+  "url": "http://127.0.0.1:10101",
+  "find": [
+    "/Applications/AivisSpeech.app/Contents/Resources/AivisSpeech-Engine/run",
+    "{home}/Applications/AivisSpeech.app/Contents/Resources/AivisSpeech-Engine/run",
+    "{root}/../AivisSpeech/AivisSpeech.app/Contents/Resources/AivisSpeech-Engine/run",
+    "{home}/AppData/Local/Programs/AivisSpeech/AivisSpeech-Engine/run.exe"
+  ],
+  "args": ["--host", "127.0.0.1", "--port", "10101"],
+  "speaker": "まお",
+  "startSeconds": 900,
+  "missing": "AivisSpeechが見つからないよ。公式サイトから入れると使えるよ。",
+  "styles": {
+    "笑顔": ["うれしい", "喜び", "たのしい", "楽しい", "上機嫌", "あまあま", "テンション高め"],
+    "悲しい": ["かなしい", "悲しみ", "哀しみ", "せつなめ"],
+    "怒る": ["怒り", "おこ", "いらいら"],
+    "驚く": ["おどろき", "驚き"]
+  }
+}

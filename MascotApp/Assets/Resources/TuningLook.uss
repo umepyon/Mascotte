@@ -1,0 +1,45 @@
+/* 設定の画面の見た目 */
+.window { flex-grow: 1; flex-direction: row; background-color: rgb(247, 241, 234); color: rgb(60, 48, 52); font-size: 15px; }
+Label { color: rgb(60, 48, 52); white-space: normal; padding: 0; margin: 0; }
+.side { width: 210px; flex-shrink: 0; padding: 18px 12px; background-color: rgb(239, 229, 219); }
+.side-title { font-size: 13px; color: rgb(140, 118, 112); margin: 12px 8px 6px 8px; }
+.tab { background-color: rgba(0,0,0,0); border-width: 0; border-radius: 9px; padding: 9px 12px; margin: 1px 0; font-size: 16px; -unity-text-align: middle-left; color: rgb(60, 48, 52); }
+.tab:hover { background-color: rgb(231, 217, 205); }
+.tab-on, .tab-on:hover { background-color: rgb(166, 74, 50); color: white; }
+.page { flex-grow: 1; padding: 20px 24px 0 24px; }
+.title { font-size: 25px; margin-bottom: 4px; }
+.note { font-size: 13px; color: rgb(132, 112, 108); margin: 3px 0 6px 0; }
+.good { color: rgb(58, 122, 74); }
+.card { background-color: rgb(255, 253, 250); border-radius: 13px; padding: 14px 18px; margin: 8px 6px 8px 0; border-width: 1px; border-color: rgb(231, 219, 208); }
+.card-title { font-size: 17px; margin-bottom: 8px; color: rgb(166, 74, 50); }
+.row { flex-direction: row; align-items: center; margin: 4px 0; min-height: 34px; }
+.row-name { width: 160px; flex-shrink: 0; }
+.row-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin: 0; }
+.wrap { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.btn { align-self: flex-start; background-color: rgb(244, 233, 223); border-width: 1px; border-color: rgb(216, 199, 185); border-radius: 9px; padding: 7px 14px; margin: 3px 8px 3px 0; font-size: 15px; color: rgb(60, 48, 52); }
+.btn:hover { background-color: rgb(234, 218, 204); }
+.main, .main:hover { background-color: rgb(166, 74, 50); color: white; border-color: rgb(166, 74, 50); }
+.saved { position: absolute; right: 26px; top: 26px; font-size: 14px; color: white; background-color: rgb(58, 122, 74); border-radius: 9px; padding: 6px 12px; }
+.unity-base-text-field__input, .unity-base-popup-field__input { background-color: white; color: rgb(50, 40, 44); border-width: 1px; border-color: rgb(210, 194, 181); border-radius: 8px; padding: 5px 10px 5px 10px; margin: 0; font-size: 15px; min-height: 32px; }
+.unity-base-text-field__input > .unity-text-element { padding: 0 0 3px 0; margin: 0; }
+.unity-base-text-field__input:focus { border-color: rgb(166, 74, 50); }
+.unity-base-popup-field__text { color: rgb(50, 40, 44); }
+.unity-base-field { margin: 0; }
+.lines .unity-base-text-field__input { white-space: normal; -unity-text-align: upper-left; }
+.unity-toggle { margin: 4px 18px 4px 0; }
+.unity-toggle__text { color: rgb(60, 48, 52); margin-left: 7px; }
+.unity-toggle__checkmark { background-color: white; border-color: rgb(190, 170, 156); border-width: 1px; border-radius: 4px; width: 20px; height: 20px; -unity-background-image-tint-color: rgb(166, 74, 50); }
+.unity-base-dropdown__container-outer { background-color: white; border-color: rgb(210, 194, 181); border-radius: 8px; }
+.unity-base-dropdown__container-inner { background-color: white; }
+.unity-base-dropdown__item { background-color: white; color: rgb(50, 40, 44); min-height: 30px; }
+.unity-base-dropdown__item:hover { background-color: rgb(244, 233, 223); }
+.unity-base-dropdown__label { color: rgb(50, 40, 44); font-size: 15px; }
+.unity-base-slider__tracker { background-color: rgb(222, 207, 194); border-width: 0; }
+.unity-base-slider__dragger { background-color: rgb(166, 74, 50); border-width: 0; }
+.unity-scroller--vertical { border-width: 0; width: 12px; }
+.unity-scroller--vertical .unity-base-slider__tracker { background-color: rgba(0,0,0,0); }
+.unity-scroller--vertical .unity-base-slider__dragger { background-color: rgb(214, 195, 180); border-radius: 5px; width: 9px; left: 1px; }
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.unity-scroller--vertical .unity-base-slider { margin: 0; }
+/* 性格の欄は、書き足しやすいように、少なくとも7行分の高さにする */
+.tall .unity-base-text-field__input { min-height: 172px; }
