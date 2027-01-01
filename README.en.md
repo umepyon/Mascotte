@@ -60,7 +60,7 @@ The full guide is in the **[manual](docs/manual.en.md)**.
 There are no dates for these, but they are next on the list.
 
 - **Windows**: stop the Windows voice typing panel from appearing when you press 「話す」 (Talk)
-- **Voice input**: turn speech into text entirely on your own computer, without sending your voice anywhere (voice input on Mac already works this way)
+- **Windows**: turn speech into text entirely on your own computer, without sending your voice anywhere (the Mac version already works this way)
 
 ## License
 

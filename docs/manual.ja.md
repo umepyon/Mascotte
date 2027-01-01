@@ -104,7 +104,7 @@ VOICEVOXとAivisSpeechの声を動画などで使うときは、**話す人ご�
 入力欄の「話す」を押して話します。黙ると、そのまま送られます。
 
 - **Mac**(macOS 26以降): Macの中だけで聞き取ります
-- **Windows**(Windows 11): Windowsの音声入力を使うので、**声はMicrosoftへ送られます**
+- **Windows**(Windows 11): Windowsの音声入力を使うので、**声はMicrosoftへ送られます**。「話す」を押すと、Windowsの音声入力の小窓が出ます
 
 ## パソコンごとのおすすめ
 

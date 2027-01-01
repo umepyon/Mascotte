@@ -113,7 +113,7 @@ If you use VOICEVOX or AivisSpeech voices in videos and the like, check the **te
 Press 「話す」 (Speak) in the chat box and talk. It sends when you stop. Japanese is expected.
 
 - **Mac** (macOS 26 or later): speech is recognised on your Mac only
-- **Windows** (Windows 11): it uses Windows voice typing, so **your voice is sent to Microsoft**
+- **Windows** (Windows 11): it uses Windows voice typing, so **your voice is sent to Microsoft**. Pressing 「話す」 (Talk) opens the Windows voice typing panel
 
 ## What suits your computer
 
