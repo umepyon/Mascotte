@@ -22,9 +22,20 @@ The app itself is in Japanese. Menu names appear here as 「日本語」 with th
 This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from this project's Releases page**.
 
 **Mac**
-1. Try to open `NuruboMascot` once, then close the warning.
-2. Open System Settings → Privacy & Security.
-3. Scroll down and click **Open Anyway**.
+
+As downloaded, a macOS safety feature stops the app from finding the settings and voice files next to it. Do this once:
+
+1. Move the unpacked `NuruboMascot` folder to where you want to keep it, such as Documents.
+2. Open Terminal and paste the text below. **Leave one space at the end, and don't press Enter yet.**
+
+   ```bash
+   xattr -dr com.apple.quarantine 
+   ```
+
+3. Drag the `NuruboMascot` folder onto the Terminal window, then press Enter. If nothing is printed, it worked.
+4. Open `NuruboMascot` inside the folder.
+
+This removes the "downloaded from the internet" mark from this folder only. It does not change other apps or your Mac's settings.
 
 **Windows**
 1. If a blue window appears, click **More info**.

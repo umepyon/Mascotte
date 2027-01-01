@@ -1,0 +1,75 @@
+﻿NuruboMascot　はじめに読んでください
+
+くわしい使い方（日本語 / English）は、docs フォルダのマニュアルを見てください。
+English: see docs/manual.en.md
+
+■ 最初に開くとき
+
+  ● Mac … 最初の1回だけ、次のことをしてください。
+    1. このフォルダを、置きたい場所（書類フォルダなど）へ移す
+    2. ターミナルを開いて、次の文字を貼り付ける（最後に空白を1つ。Enter はまだ押さない）
+         xattr -dr com.apple.quarantine 
+    3. このフォルダをターミナルの窓へドラッグして、Enter を押す
+    4. NuruboMascot を開く
+  ● Windows … 青い画面が出たら「詳細情報」→「実行」を押してください。
+
+  ★ フォルダの中身は動かさず、まとめて置いてください。
+
+■ 会話をするために必要なもの（必須）
+
+キャラクターと話すには、下のどれか1つが必要です。
+何も用意がないと、キャラクターは動きますが、会話はできません。
+
+【クロード、ChatGPT、ジェミニを使う場合】
+  「CLI版」（ターミナルで使うもの）が必要です。
+  ★ ふつうのアプリ版やブラウザ版だけでは、会話できません。
+  ★ 入れたあと、一度ログインしてください。
+
+  使うものの1行を、ターミナル（Windowsは PowerShell）に貼り付けて入れてください。
+  入れたらターミナルを開き直して、「ログイン」の名前を打ち、画面の案内どおりにログインします。
+
+  ● クロード（Claude Code）　ログイン: claude
+     Windows:  irm https://claude.ai/install.ps1 | iex
+     Mac:      curl -fsSL https://claude.ai/install.sh | bash
+     説明:     https://code.claude.com/docs/ja/setup
+     ※ 有料プラン（Pro 以上など）が必要です。無料プランでは使えません。
+
+  ● ChatGPT（Codex CLI）　ログイン: codex
+     Windows:  powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+     Mac:      curl -fsSL https://chatgpt.com/codex/install.sh | sh
+     説明:     https://learn.chatgpt.com/docs/codex/cli
+     ※ 使えるプランは、説明のページで確かめてください。
+
+  ● ジェミニ（Antigravity CLI）　ログイン: agy
+     Windows:  irm https://antigravity.google/cli/install.ps1 | iex
+     Mac:      curl -fsSL https://antigravity.google/cli/install.sh | bash
+     説明:     https://antigravity.google/docs/install/?tab=cli
+
+【ローカルのAIを使う場合】（ネットに会話を送らない）
+  CLI版は要りません。Ollama（おすすめ）か LM Studio を入れて、モデルを1つ入れておきます。
+  使うときは、そのアプリを先に動かしておいてください。
+  ※ グラフィックボードのないパソコンや、メモリーが16GBくらいのパソコンでは、返事がとても遅いことがあります。
+
+■ 声を出すために必要なもの
+
+声は、AIとは別に用意します。声がなくても、文字での会話はできます。
+
+  ● VOICEVOX、AivisSpeech … それぞれのアプリを入れて、使うときに動かしておく
+  ● irodori-cpu … 「設定…」→「声のつなぎ方」で、声のデータ（約1.8GB）をダウンロードする
+
+■ 声で話しかけるために必要なもの（「話す」ボタン）
+
+  ● Windows … Windows 11、マイク、ネット。Windowsの音声入力を使うので、声は Microsoft へ送られます
+  ● Mac     … macOS 26 以降、マイク。Macの中だけで聞き取ります
+
+■ 困ったとき
+
+  ● 返事が来ない …… 右クリック→「設定…」→「AIのつなぎ方」を開く。
+    「CLI版が必要だよ」と出たら、CLI版が入っていません。上のコマンドで入れてください。
+    「ログインが切れているみたい」と出たら、もう一度ログインしてください。
+  ● 文字は出るのに声が出ない …… 選んだ声のアプリが動いているか確かめる。
+
+■ 利用条件
+
+  LICENSE（プログラム）、CHARACTERS.md（キャラクター）、THIRD_PARTY.md（使っている部品）を見てください。
+  3Dモデルの再配布はできません。

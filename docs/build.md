@@ -15,6 +15,7 @@
 3. **3Dモデルと声は、このリポジトリに入っていません。** `Characters/その子/` に、自分のVRMを `model.vrm` という名前で置いてください。
 4. irodori-cpu の声を使うときは、[irodori-cpu](https://github.com/nyosegawa/irodori-cpu) の実行ファイルを `Voice/irodori-cpu/` に置きます。Windows用は `Tools/windows/irodori-cpu/build.sh` で組み立てます。
 5. `MascotApp/Native/` を直したときは、Macで `作る.sh` を動かします。
+6. 配るフォルダは `Tools/まとめる.sh` で作ります。使い方は、ファイルの先頭に書いてあります。
 
 アプリは、自分の場所から上へたどって `settings.json` を探します。
 
@@ -25,5 +26,6 @@
 3. **The 3D models and voices are not in this repository.** Put your own VRM at `Characters/<name>/model.vrm`.
 4. For irodori-cpu voices, put the [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) executable in `Voice/irodori-cpu/`. `Tools/windows/irodori-cpu/build.sh` builds it for Windows.
 5. After changing `MascotApp/Native/`, run `作る.sh` on a Mac.
+6. `Tools/まとめる.sh` assembles the folder to distribute. Usage is at the top of the file.
 
 The app finds its files by looking upwards from its own location for `settings.json`.
