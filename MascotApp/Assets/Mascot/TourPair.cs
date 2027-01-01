@@ -25,7 +25,7 @@ namespace Mascot
             Cue("!相手が来ない " + scene);
         }
         IEnumerator WalkX(float x) { WalkTo(new Vector2(x, feet.y), Stand); yield return Hold(0.1f); yield return Upright(); }
-        IEnumerator TravelX(Act a, float x) { start = feet; goal = new Vector2(x, feet.y); neighbors.goal = BodyAt(goal); Start(a, 0.3f); yield return Hold(0.2f); yield return Upright(); }
+        IEnumerator TravelX(Act a, float x) { start = feet; goal = new Vector2(x, feet.y); neighbors.goal = BodyAt(goal); BeginAct(a, 0.3f); yield return Hold(0.2f); yield return Upright(); }
         IEnumerator Duel()
         {
             for (var end = now + 6; duet == null && now < end;) yield return Hold(0.02f);

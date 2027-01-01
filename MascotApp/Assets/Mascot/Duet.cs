@@ -113,7 +113,7 @@ namespace Mascot
         void StartDuet(DuetScript.Play play, int seed, bool first, bool left)
         {
             beats = DuetScript.Make(play, seed); duetFirst = first; duetLeft = left; beat = -1; bubble = null;
-            Start(Act.Duet, 0.35f);
+            BeginAct(Act.Duet, 0.35f);
             Debug.Log($"[mascot] 2人で{DuetScript.Names[(int)play]} 種{seed} {(first ? "さそった方" : "受けた方")} {(left ? "左" : "右")}");
         }
         /// 写真を撮るとき用。1人だけで、筋書きの片方を演じる

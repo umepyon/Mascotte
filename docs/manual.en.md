@@ -19,7 +19,7 @@ The app itself is in Japanese. Menu names appear here as 「日本語」 with th
 
 ## Opening it for the first time
 
-This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from this project's Releases page**.
+This app is not registered with Apple's or Microsoft's paid developer programs, so you may see a warning the first time. Go on only if **you downloaded it from the [Releases page on GitHub](https://github.com/umepyon/Mascotte/releases) (`github.com/umepyon/Mascotte/releases`)**.
 
 **Mac**
 
@@ -98,7 +98,7 @@ The author has confirmed, on their own computer, that the mascot can also chat w
 
 ## Giving it a voice
 
-Right-click → 「設定…」 → 「声のつなぎ方」 (Voice connections). All of these voices speak Japanese.
+Right-click → 「設定…」 → 「声のつなぎ方」 (Voice connections). All of these voices speak Japanese. Until one is set up, the mascot talks in speech bubbles only. The default is VOICEVOX on Windows and irodori-cpu on Mac.
 
 | Voice engine | What you need |
 |---|---|
@@ -180,4 +180,4 @@ To remove everything, delete the app folder and the folder above.
 | The microphone does not work | On a Mac, allow it in System Settings → Privacy & Security → Microphone |
 | It will not sit on a window | Make the window smaller so there is space above it |
 
-Still stuck? Tell us in [Issues](../../../issues). **Please don't post API keys or your conversations.**
+Still stuck? Tell us in [Issues](https://github.com/umepyon/Mascotte/issues). **Please don't post API keys or your conversations.**

@@ -9,8 +9,8 @@ OS=$1; APP=${2:A}; CH=${3:A}; VO=${4:A}; TO=${5:A}; ROOT=${0:A:h:h}
 mkdir -p "$TO/Voice" "$TO/docs"
 if [ "$OS" = mac ]; then ditto --norsrc --noextattr "$APP" "$TO/Mascotte.app"
 else ditto --norsrc --noextattr "$APP" "$TO"; rm -rf "$TO"/*DoNotShip(N) "$TO"/*BackUpThisFolder*(N); fi
-cp -R "$ROOT/AI" "$ROOT/TTS" "$ROOT/Characters" "$ROOT/LICENSE" "$ROOT/CHARACTERS.md" "$ROOT/THIRD_PARTY.md" "$ROOT/Tools/はじめに読んでください.txt" "$TO/"
-cp -R "$ROOT/docs/images" "$ROOT"/docs/manual.*.md "$TO/docs/"; rm -f "$TO/Characters/README.md"
+cp -R "$ROOT/AI" "$ROOT/TTS" "$ROOT/Characters" "$ROOT/README.md" "$ROOT/README.en.md" "$ROOT/LICENSE" "$ROOT/CHARACTERS.md" "$ROOT/THIRD_PARTY.md" "$ROOT/Tools/はじめに読んでください.txt" "$TO/"
+cp -R "$ROOT/docs/images" "$ROOT"/docs/manual.*.md "$ROOT/docs/build.md" "$TO/docs/"; rm -f "$TO/Characters/README.md"
 cp -R "$VO" "$TO/Voice/irodori-cpu"
 for w in rinko nero iris; do cp "$CH/$w/model.vrm" "$CH/$w/voice.gguf" "$TO/Characters/$w/"; done
 cp "$ROOT/settings.json" "$TO/"

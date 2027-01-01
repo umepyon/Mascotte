@@ -22,7 +22,7 @@ namespace Mascot
             step = n; since = now;
             if (blend >= 0) Go(State.Act, blend);
         }
-        void Start(Act a, float blend) { act = a; step = 0; Go(State.Act, blend); }
+        void BeginAct(Act a, float blend) { act = a; step = 0; Go(State.Act, blend); }
 
         /// メニューや気まぐれから呼ぶ。始められなければ false
         public bool Play(Act a)
@@ -35,7 +35,7 @@ namespace Mascot
                 case Act.SnackSkip: return SnackSkips && Travel(a);
                 case Act.Peek: return Leave();
                 case Act.PeekSide: return LeaveSide();
-                case Act.PeekBelow: line = Area().yMin; start = feet; Start(a, 0.15f); return true;
+                case Act.PeekBelow: line = Area().yMin; start = feet; BeginAct(a, 0.15f); return true;
                 default: return ToWindow(a);
             }
         }
@@ -52,7 +52,7 @@ namespace Mascot
                 var p = new Vector2(Random.Range(lo, hi), feet.y);
                 if (Mathf.Abs(p.x - feet.x) < Height * Mathf.Lerp(1.2f, 0.4f, i / 40f) || neighbors.Blocked(BodyAt(p))) continue;
                 start = feet; goal = p; neighbors.goal = BodyAt(p);
-                Start(a, 0.3f);
+                BeginAct(a, 0.3f);
                 return true;
             }
             return false;
@@ -76,7 +76,7 @@ namespace Mascot
             if (!Outside(side)) side = -side;
             if (!Outside(side)) { Debug.Log("[mascot] のぞける端がない"); return false; }
             line = side > 0 ? r.xMax : r.xMin;
-            WalkTo(new Vector2(line + side * Height * 0.5f, feet.y), () => { neighbors.goal = null; Start(Act.PeekSide, 0.3f); });
+            WalkTo(new Vector2(line + side * Height * 0.5f, feet.y), () => { neighbors.goal = null; BeginAct(Act.PeekSide, 0.3f); });
             return true;
         }
 
@@ -137,9 +137,9 @@ namespace Mascot
             seat = l.id; seatFrame = l.frame; seatX = x - l.frame.xMin; holeX = seatX; holeY -= l.frame.yMax;
             Debug.Log($"[mascot] 窓で遊ぶ {a} ファインダー{l.finder}");
             aim = a; act = a;
-            if (a == Act.Dangle) JumpTo(DanglePoint, 0.6f, () => { actUntil = now + Random.Range(9f, 16f); Start(a, 0.18f); });
-            else if (a == Act.StuckFace) JumpTo(new Vector2(x, l.frame.yMax), 0.7f, () => { actUntil = now + Random.Range(10f, 16f); Start(a, 0.2f); });
-            else { start = feet; actUntil = now + Random.Range(9f, 14f); Start(a, 0.35f); }
+            if (a == Act.Dangle) JumpTo(DanglePoint, 0.6f, () => { actUntil = now + Random.Range(9f, 16f); BeginAct(a, 0.18f); });
+            else if (a == Act.StuckFace) JumpTo(new Vector2(x, l.frame.yMax), 0.7f, () => { actUntil = now + Random.Range(10f, 16f); BeginAct(a, 0.2f); });
+            else { start = feet; actUntil = now + Random.Range(9f, 14f); BeginAct(a, 0.35f); }
         }
         Act? aim;                               // 飛びつく途中の遊び
         Vector2 DanglePoint => new Vector2(seatFrame.xMin + seatX, (under ? seatFrame.yMin : seatFrame.yMax) - GripY);

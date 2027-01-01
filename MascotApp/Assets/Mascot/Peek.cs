@@ -18,8 +18,8 @@ namespace Mascot
             var r = Area(); var s = feet.x > r.center.x ? 1f : -1f; if (!NoScreen(s, r)) s = -s;
             lastNook = null;
             if (Random.value < 0.5f && NoScreen(s, r))
-                WalkTo(new Vector2((s > 0 ? r.xMax : r.xMin) + s * Height * 0.5f, feet.y), () => { neighbors.goal = null; lastNook = s > 0 ? Nook.Right : Nook.Left; Start(Act.Peek, 0.3f); Hide(true); });
-            else { line = r.yMin; start = feet; Start(Act.Peek, 0.15f); }
+                WalkTo(new Vector2((s > 0 ? r.xMax : r.xMin) + s * Height * 0.5f, feet.y), () => { neighbors.goal = null; lastNook = s > 0 ? Nook.Right : Nook.Left; BeginAct(Act.Peek, 0.3f); Hide(true); });
+            else { line = r.yMin; start = feet; BeginAct(Act.Peek, 0.15f); }
             return true;
         }
         void Hide(bool first = false) { if (first) peeks = Random.Range(1, 4); hideFor = Random.Range(0.7f, 1.8f); Next(1); }
