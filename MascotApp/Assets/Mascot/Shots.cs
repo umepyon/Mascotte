@@ -37,6 +37,13 @@ namespace Mascot
         /// 1コマだけの右クリックでメニューが出るか。「窓に座る」を頼むと、窓があれば座り、なければ立ったままか
         IEnumerator Asked()
         {
+            var bad = 0;
+            foreach (var (said, sign, want) in new[] {
+                ("窓に座って", "座る", "窓に座る"), ("窓に座ってくれない？", "座る", "窓に座る"), ("まどにすわって", "座る", "窓に座る"), ("ウィンドウのふちにちょこんと腰かけて", "座る", "窓に座る"), ("床じゃなくて窓に座って", "座る", "窓に座る"), ("窓の上に座ってみて", "座る", "窓に座る"),
+                ("座って", "座る,窓に座る", "窓に座る"), ("窓に座って", "窓に座る", "窓に座る"), ("座って", "座る", "座る"), ("窓に座らないで", "座る", "座る"), ("窓じゃなくて床に座って", "座る", "座る"), ("窓に座るのはやめて、床に座って", "座る", "座る"),
+                ("窓を閉めて。それから座って", "座る", "座る"), ("窓に座って", "寝る", "寝る"), ("窓に座って", "", null), (null, "座る", "座る") })
+            { var got = Talk.Pick(said, sign.Split(',').ToList()); if (got != want) { bad++; Debug.Log($"[ask] ちがう「{said}」[{sign}] {got} ほしいのは {want}"); } }
+            Debug.Log($"[ask] 言葉の読み替え 間違い{bad}");
             d.cursor = m.feet + Vector2.up * 150; d.right = true; yield return Run(Step); d.right = false; yield return Run(Step); Debug.Log($"[ask] 1コマの右クリック メニュー{m.MenuOpen}");
             d.right = true; d.cursor = new Vector2(100, 800); yield return Run(Step); d.right = false; yield return Run(0.1f);
             d.cursor = m.feet + new Vector2(-400, 0); d.left = true; yield return Run(Step); d.left = false; yield return Run(0.1f); Debug.Log($"[ask] 外を押したあと メニュー{m.MenuOpen} {m.state}");

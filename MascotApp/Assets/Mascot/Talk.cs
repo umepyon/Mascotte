@@ -27,6 +27,15 @@ namespace Mascot
         /// 頼まれたときの動き
         public static string[] Asks = { "座る", "窓に座る", "寝る", "立つ", "散歩", "スキップ" };
 
+        // 「窓に座って」「ウィンドウのふちにちょこんと腰かけて」など。「窓じゃなくて床に」「窓に座らないで」は除く
+        static readonly Regex onWindow = new Regex(@"(窓|まど|ウィンドウ|ウインドウ)(?:(?!じゃな|ではな|でな|ない|なく|床|ゆか|椅子|いす|イス)[^。！？!?\n]){0,12}?(座|すわ|腰を?[か掛])(?!らないで|らなくて|らず|けないで|けなくて|るな(?![らん])|るのは?(やめ|だめ|ダメ|なし|いや)|らせな|って?(は|ちゃ)?(だめ|ダメ|いけ|ほしくな)|っちゃ|りたくな)");
+        /// 返事の合図のうち、する動き。「窓に座る」は「座る」より先。窓に座ってと頼まれたのに「座る」だけが付いたら、窓のほうにする
+        public static string Pick(string asked, List<string> signs)
+        {
+            var all = signs.Where(s => Asks.Contains(s) || DuetScript.Names.Contains(s)).ToList(); var first = all.FirstOrDefault();
+            return first == "座る" && (all.Contains("窓に座る") || onWindow.IsMatch(asked ?? "")) ? "窓に座る" : first;
+        }
+
         /// 書きかけの返事のうち、もう話してよい、最後の文の終わりまでの長さ。
         /// 「！？」や「。」」の途中で切らないように、次の字が来るまでは待つ
         public static int Ready(string s)
@@ -170,6 +179,7 @@ namespace Mascot
   - 表情: {string.Join("、", Talk.Moods.Keys)}
   - しぐさ(合うときだけ): {string.Join("、", own.signs.Keys.Concat(Talk.Gestures.Keys.Where(k => settings.signs == null || settings.signs.Contains(k))).Distinct())}
   - 動き({you}に頼まれたときだけ): {string.Join("、", can)}
+  - 「座る」は床、「窓に座る」は画面のウィンドウの上。窓に座ってと頼まれたら「窓に座る」を付ける
   - 動きを頼まれて引き受けるときは、その動きの合図を必ず付ける。合図がないと体は動かない。ここにない合図は作らない。
 - できるのは会話と、上の動きだけ。道具は使わない。ファイルやアプリの操作を頼まれたら、できないと正直に言う。知らないことは知らないと言う。" + About;
         }
@@ -248,7 +258,7 @@ namespace Mascot
             Add(text, signs, true);
             // 声には出さない
             if (cut) Say(text + "\n（ここで切れちゃった。「続けて」で続きを話すよ）", 6 + 0.17f * text.Length);
-            var ask = signs.FirstOrDefault(s => Talk.Asks.Contains(s) || DuetScript.Names.Contains(s));
+            var ask = Talk.Pick(asked, signs);
             var sign = signs.FirstOrDefault(s => Talk.Gestures.ContainsKey(s) || extras.Contains(s));
             if (ask != null) { doing = ask; doAt = now + Mathf.Clamp(0.09f * text.Length, 1.2f, 4); }
             else if (sign != null && extras.Contains(sign)) { if (state == State.Stand) DoOwn(sign); }
