@@ -55,6 +55,13 @@ The full guide is in the **[manual](docs/manual.en.md)**.
 - The options 「アプリと同じクロード」 (same Claude as your app) and 「いつものChatGPT」 (your usual ChatGPT) **also read the notes and recent conversations that Claude Code or Codex keeps on your computer, and send them to that company**. Don't pick them if you don't want that.
 - Nothing is sent to the author.
 
+## Plans
+
+There are no dates for these, but they are next on the list.
+
+- **Windows**: stop the Windows voice typing panel from appearing when you press 「話す」 (Talk)
+- **Voice input**: turn speech into text entirely on your own computer, without sending your voice anywhere (voice input on Mac already works this way)
+
 ## License
 
 - **Code**: [MIT License](LICENSE)
