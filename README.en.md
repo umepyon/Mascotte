@@ -16,6 +16,7 @@ The name is the Italian word *mascotte*: a lucky charm, someone who brings good 
 - **Plays with you**: pick a character up, or watch two of them play rock-paper-scissors
 - **Chats**: Claude, ChatGPT, Gemini, or an AI that runs only on your own computer (Ollama, LM Studio)
 - **Speaks**: choose irodori-cpu, VOICEVOX or AivisSpeech (Japanese voices)
+- **Make new voices** (Mac): the included app 「Irodoriの声」 makes a voice from a written description or your own recording (Japanese UI, macOS 14 or later)
 - **Takes your own characters**: add any VRM model from the settings window
 
 It also works as a plain animated mascot, with no AI or voice set up.

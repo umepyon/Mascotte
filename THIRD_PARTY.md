@@ -4,7 +4,7 @@
 |---|---|---|
 | [UniVRM](https://github.com/vrm-c/UniVRM) 0.131.5 | VRMの読み込み / loading VRM | MIT |
 | [UniWindowController](https://github.com/kirurobo/UniWindowController) 0.9.8 | 透明な窓 / transparent window | MIT |
-| [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) 0.2.1 | 声 / voice (Releases only; the Windows build is modified) | Apache-2.0 |
+| [irodori-cpu](https://github.com/nyosegawa/irodori-cpu) 0.2.1 | 声、声を作る / voice, voice making (Releases only; the Windows build is modified) | Apache-2.0 |
 | Newtonsoft.Json for Unity | 設定の読み書き / settings | MIT (Json.NET), Unity Companion License |
 | [Unity](https://unity.com) | 動かす土台 / runtime | Unity の規約 / Unity terms |
 

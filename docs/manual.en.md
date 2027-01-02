@@ -100,6 +100,16 @@ Right-click → 「設定…」 → 「声のつなぎ方」 (Voice connections)
 
 If you use VOICEVOX or AivisSpeech voices in videos and the like, check the **terms for each speaker**.
 
+### Make a new voice (Mac)
+
+The Mac folder includes 「Irodoriの声」 (macOS 14 or later, Japanese UI), which makes voices for irodori-cpu. Download the irodori-cpu voice data first. The first time, it needs the same "Open Anyway" steps as Mascotte.
+
+1. Press 「新しい声を作る」, describe the voice in words and pick a personality.
+2. Press 「6つ作ってみる」, listen, and choose one.
+3. Name it and register it. It then appears under 「話す人」 on each character's settings page.
+
+You can also use a recording. **Use only your own voice, or a voice whose owner has agreed.**
+
 ## Talking by microphone
 
 Press 「話す」 (Speak) in the chat box and talk. It sends when you stop. Japanese is expected.

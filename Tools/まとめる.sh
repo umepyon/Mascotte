@@ -16,6 +16,8 @@ cp -R "$ROOT/docs/images" "$ROOT"/docs/manual.*.md "$ROOT/docs/build.md" "$TO/do
 cp -R "$VO" "$IN/Voice/irodori-cpu"
 for w in rinko nero iris; do cp "$CH/$w/model.vrm" "$CH/$w/voice.gguf" "$IN/Characters/$w/"; done
 cp "$ROOT/settings.json" "$IN/"
+# 声を作るアプリ。Macだけ(Windowsの部品は、声のファイルを作れない)
+[ "$OS" = mac ] && "$ROOT/VoiceMaker/組み立てる.sh" "$CH" "$VO" "$TO/Irodoriの声.app"
 if [ "$OS" = windows ]; then
   cp "$ROOT/Tools/windows/irodori.json" "$TO/TTS/irodori.json"
   echo "This irodori-cpu.exe was built for Mascotte from irodori-cpu v0.2.1 with changes (worker only, no AVX-512 / AVX-VNNI). See Tools/windows/irodori-cpu in the Mascotte repository." > "$TO/Voice/irodori-cpu/CHANGES.txt"
