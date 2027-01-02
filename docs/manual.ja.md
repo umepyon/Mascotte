@@ -160,7 +160,7 @@ OpenAIと同じ形で話せるAIなら、`AI` フォルダにJSONを1つ足す�
 | Mac | `~/Library/Application Support/nurubo/Mascotte` |
 | Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\Mascotte` |
 
-すっかり消すときは、アプリのフォルダと、上のフォルダを消します。
+すっかり消すときは、アプリのフォルダと、上のフォルダを消します。Macでは、「Irodoriの声」で作った声も、ここの `voices` フォルダに入っています。残したい声があれば、先に別の場所へ写してください。「Irodoriの声」で保存した音声(wav)は、「ミュージック」の「Irodoriの声」フォルダに残ります。
 
 ## 困ったとき
 

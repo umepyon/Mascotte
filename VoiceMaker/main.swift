@@ -79,7 +79,7 @@ enum Engine {
     /// 中身だけを自分の場所に書いて、そちらを動かす(マスコッテ本体と同じやり方)。
     static let cpu: String = {
         let from = res.appendingPathComponent("irodori-cpu")
-        let dir = support.appendingPathComponent("Irodori"), to = dir.appendingPathComponent("irodori-cpu")
+        let dir = support.appendingPathComponent("Mascotte/irodori-koe"), to = dir.appendingPathComponent("irodori-cpu")
         guard let d = try? Data(contentsOf: from) else { return from.path }
         if (try? Data(contentsOf: to)) != d {
             try? fm.createDirectory(at: dir, withIntermediateDirectories: true)

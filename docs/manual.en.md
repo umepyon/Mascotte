@@ -169,7 +169,7 @@ Chat history and downloaded voice data are kept outside the app folder, so delet
 | Mac | `~/Library/Application Support/nurubo/Mascotte` |
 | Windows | `%USERPROFILE%\AppData\LocalLow\nurubo\Mascotte` |
 
-To remove everything, delete the app folder and the folder above.
+To remove everything, delete the app folder and the folder above. On Mac, voices made with 「Irodoriの声」 are in its `voices` folder, so copy any you want to keep first. Audio files (wav) saved from 「Irodoriの声」 stay in `~/Music/Irodoriの声`.
 
 ## Troubleshooting
 
